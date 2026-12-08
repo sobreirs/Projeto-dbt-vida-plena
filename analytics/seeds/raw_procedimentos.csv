@@ -1,0 +1,13 @@
+id_procedimento,nome_procedimento,id_especialidade,valor_tabela
+1,Consulta Clínica Geral,1,180.00
+2,Check-up Completo,1,320.00
+3,Consulta Cardiológica,2,280.00
+4,Eletrocardiograma,2,150.00
+5,Consulta Dermatológica,3,250.00
+6,Pequena Cirurgia Dermatológica,3,450.00
+7,Consulta Ortopédica,4,260.00
+8,Infiltração Articular,4,380.00
+9,Consulta Pediátrica,5,200.00
+10,Avaliação de Crescimento,5,160.00
+11,Consulta Ginecológica,6,270.00
+12,Papanicolau,6,140.00
