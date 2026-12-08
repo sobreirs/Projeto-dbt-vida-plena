@@ -1,0 +1,34 @@
+
+# Ambiente virtual Python
+.venv/
+venv/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+
+# Arquivos de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# Cache e artefatos do dbt
+**/target/
+**/dbt_packages/
+**/logs/
+
+# Arquivos temporários
+*.tmp
+*.bak
+
+# IDE
+.vscode/
+.idea/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

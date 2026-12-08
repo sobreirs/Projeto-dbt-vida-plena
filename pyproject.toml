@@ -1,0 +1,20 @@
+[project]
+name = "projeto-dbt-vida-plena"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "sobreirs", email = "matheussobreira2702@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "dbt-core>=1.12.8",
+    "dbt-postgres>=1.11.0",
+]
+
+[project.scripts]
+projeto-dbt-vida-plena = "projeto_dbt_vida_plena:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
