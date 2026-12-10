@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: clinica_origem
+    database: vida_plena
+    schema: clinica_origem
+    tables:
+      - name: agendamentos
+      - name: medicos
+      - name: pacientes
+      - name: pagamentos

@@ -1,0 +1,207 @@
+# models/staging/_stg_clinica__models.yml
+version: 2
+
+models:
+  # AGENDAMENTOS
+  - name: stg_agendamentos
+    description: "Agendamentos realizados na clínica, com colunas padronizadas a partir da origem."
+    columns:
+      - name: id_agendamento
+        description: "Identificador único do agendamento."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: id_paciente
+        description: "Identificador do paciente associado ao agendamento."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_pacientes')
+                field: id_paciente
+
+      - name: id_medico
+        description: "Identificador do médico responsável pelo atendimento."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_medicos')
+                field: id_medico
+
+      - name: id_procedimento
+        description: "Identificador do procedimento agendado."
+
+      - name: data_agendamento
+        description: "Data do agendamento."
+
+      - name: status
+        description: "Situação atual do agendamento."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['faltou', 'cancelada', 'realizada', 'agendada']
+
+
+  # MEDICOS
+  - name: stg_medicos
+    description: "Cadastro dos médicos que compõem o corpo clínico."
+    columns:
+      - name: id_medico
+        description: "Identificador único do médico."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nome_medico
+        description: "Nome completo do médico."
+        data_tests:
+          - not_null
+
+      - name: crm
+        description: "Número de registro profissional do médico."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: id_especialidade
+        description: "Identificador da especialidade médica."
+
+      - name: ativo
+        description: "Indica se o médico está ativo na clínica."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [true, false]
+                quote: false
+
+
+  # PACIENTES
+  - name: stg_pacientes
+    description: "Cadastro dos pacientes atendidos pela clínica."
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "LENGTH(cpf) = 11"
+
+    columns:
+      - name: id_paciente
+        description: "Identificador único do paciente."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nome_paciente
+        description: "Nome completo do paciente."
+        data_tests:
+          - not_null
+
+      - name: cpf
+        description: "CPF do paciente contendo apenas números."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: sexo
+        description: "Sexo informado no cadastro do paciente."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['F', 'M']
+
+      - name: data_nascimento
+        description: "Data de nascimento do paciente."
+
+      - name: cidade
+        description: "Cidade de residência do paciente."
+
+      - name: id_convenio
+        description: "Identificador do convênio associado ao paciente."
+
+      - name: data_cadastro
+        description: "Data de cadastro do paciente."
+
+
+  # PAGAMENTOS
+  - name: stg_pagamentos
+    description: "Pagamentos vinculados aos agendamentos."
+    columns:
+      - name: id_pagamento
+        description: "Identificador único do pagamento."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: id_agendamento
+        description: "Identificador do agendamento associado ao pagamento."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_agendamentos')
+                field: id_agendamento
+
+      - name: valor_pago
+        description: "Valor financeiro registrado no pagamento."
+
+      - name: forma_pagamento
+        description: "Forma utilizada para realizar o pagamento."
+
+      - name: data_pagamento
+        description: "Data em que o pagamento foi registrado."
+
+
+  # PROCEDIMENTOS
+  - name: stg_procedimentos
+    description: "Procedimentos oferecidos pela clínica, com seus respectivos valores e especialidades."
+    columns:
+      - name: id_procedimento
+        description: "Identificador único do procedimento."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nome_procedimento
+        description: "Nome do procedimento."
+
+      - name: id_especialidade
+        description: "Identificador da especialidade associada ao procedimento."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_especialidades')
+                field: id_especialidade
+
+      - name: valor_tabela
+        description: "Valor de referência do procedimento na tabela de preços."
+
+
+# ESPECIALIDADES
+  - name: stg_especialidades
+    description: "Especialidades médicas disponibilizadas pela clínica."
+    columns:
+      - name: id_especialidade
+        description: "Identificador único da especialidade."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nome_especialidade
+        description: "Nome da especialidade."
+
+
+# CONVENIOS
+  - name: stg_convenios
+    description: "Convênios aceitos pela clínica e seus respectivos percentuais de tabela."
+    columns:
+      - name: id_convenio
+        description: "Identificador único do convênio."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nome_convenio
+        description: "Nome do convênio."
+
+      - name: percentual_tabela
+        description: "Percentual aplicado pelo convênio sobre o valor de tabela."      

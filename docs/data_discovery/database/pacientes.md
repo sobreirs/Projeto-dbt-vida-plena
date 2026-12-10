@@ -68,6 +68,6 @@ Colunas com valores nulos
 
 ## 3. Possíveis tratamentos
 
-- Padronizar as colunas nome_paciente, sexo e cidade para todos os dados ficarem no mesmo formato (maisculo ou minusculo)
-- Padronizar a coluna CPF para os dados ficarem no mesmo formato (sem caracteres especiais ou com caracteres especiais)
+- Padronizar as colunas nome_paciente, sexo e cidade para todos os dados ficarem no mesmo formato 
+- Padronizar a coluna CPF para os dados ficarem no mesmo formato (sem caracteres especiais)
 - Verificar os valores ausentes para a análise

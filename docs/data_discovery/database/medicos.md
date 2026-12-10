@@ -30,13 +30,6 @@
 - Quantidade de registros:
 - Observações:
 
-**Inconsistência 2:**
-
-- Coluna:
-- Problema:
-- Quantidade de registros:
-- Observações:
-
 ## 3. Possíveis tratamentos
 
 - 
