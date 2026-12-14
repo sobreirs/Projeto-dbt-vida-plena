@@ -1,0 +1,1 @@
+-- 4. Qual a taxa de falta geral e qual especialidade tem a maior taxa de falta?
