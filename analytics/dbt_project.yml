@@ -44,3 +44,7 @@ models:
 seeds:
   analytics:
     +schema: raw  
+
+# VARIAVEIS 
+vars:
+  data_referencia: '2026-06-30'

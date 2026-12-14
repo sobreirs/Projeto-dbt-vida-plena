@@ -1,0 +1,138 @@
+
+version: 2
+
+models:
+  - name: int_agendamentos_enriquecidos
+    description: >
+      Modelo intermediário que enriquece os agendamentos com informações
+      de pacientes, médicos, especialidades, procedimentos, convênios
+      e pagamentos agregados. Mantém a granularidade de um agendamento
+      por linha.
+
+    columns:
+
+      # AGENDAMENTO
+      - name: id_agendamento
+        description: "Identificador único do agendamento."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: data_agendamento
+        description: "Data em que o agendamento foi registrado."
+        data_tests:
+          - not_null
+
+      - name: status_agendamento
+        description: "Status atual do agendamento."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['faltou', 'cancelada', 'realizada', 'agendada']
+
+      # PACIENTE
+      - name: id_paciente
+        description: "Identificador do paciente associado ao agendamento."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_pacientes')
+                field: id_paciente
+
+      - name: nome_paciente
+        description: "Nome do paciente."
+        data_tests:
+          - not_null
+
+      - name: sexo_paciente
+        description: "Sexo do paciente."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['M', 'F']
+
+      - name: cidade_paciente
+        description: "Cidade de residência do paciente."
+
+      # MÉDICO
+      - name: id_medico
+        description: "Identificador do médico responsável pelo agendamento."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_medicos')
+                field: id_medico
+
+      - name: nome_medico
+        description: "Nome do médico responsável pelo atendimento."
+        data_tests:
+          - not_null
+
+      # ESPECIALIDADE
+      - name: id_especialidade
+        description: "Identificador da especialidade médica."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_especialidades')
+                field: id_especialidade
+
+      - name: nome_especialidade
+        description: "Nome da especialidade médica."
+        data_tests:
+          - not_null
+
+      # PROCEDIMENTO
+      - name: id_procedimento
+        description: "Identificador do procedimento associado ao agendamento."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_procedimentos')
+                field: id_procedimento
+
+      - name: nome_procedimento
+        description: "Nome do procedimento associado ao agendamento."
+        data_tests:
+          - not_null
+
+      # CONVÊNIO
+      - name: id_convenio
+        description: "Identificador do convênio associado ao paciente. Pacientes sem convênio recebem o código 1 (Particular)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_convenios')
+                field: id_convenio
+
+      - name: nome_convenio
+        description: "Nome do convênio associado ao paciente. Pode ser nulo quando não houver convênio cadastrado."
+
+      # VALORES
+      - name: valor_cobrado
+        description: >
+          Valor calculado para o agendamento, considerando o valor de tabela
+          do procedimento e o percentual de cobertura do convênio.
+          Agendamentos não realizados recebem valor zero.
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+
+      - name: valor_pago
+        description: >
+          Valor total dos pagamentos associados ao agendamento.
+          Considera apenas pagamentos de atendimentos realizados.
+          Agendamentos não realizados recebem valor zero.
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
