@@ -70,7 +70,10 @@ int_agendamentos_enriquecidos AS (
         -- VALORES
         CASE
             WHEN agd.status = 'realizada'
-                THEN (proc.valor_tabela * COALESCE(conv.percentual_tabela, 100)) / 100
+                THEN (
+                    proc.valor_tabela
+                    * COALESCE(conv.percentual_tabela, 100)
+                ) / 100.0
             ELSE 0
         END AS valor_cobrado,
 

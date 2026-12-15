@@ -9,4 +9,4 @@ WHERE data_agendamento >= '2026-01-01'
 GROUP BY 
     mes
 ORDER BY 
-    mes;
+    mes
