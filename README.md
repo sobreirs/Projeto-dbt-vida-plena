@@ -78,7 +78,9 @@ uv run dbt docs generate
 uv run dbt docs serve    # http://localhost:8080
 ```
 
-O print do grafo de linhagem está em `docs/linhagem.png`.
+Grafo de linhagem (`docs/linhagem.png`):
+
+![Grafo de linhagem do projeto](docs/linhagem.png)
 
 ### Passo 6 — Respostas às perguntas da diretoria
 
