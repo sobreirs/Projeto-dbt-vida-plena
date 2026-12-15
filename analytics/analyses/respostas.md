@@ -27,7 +27,7 @@ Taxa de falta por Especialidade: Dermatologia - 27,50%.
 
 #### 5. Qual o saldo devedor total e em quantos atendimentos há saldo a receber?
 
-Saldo Devedor Total: R$ 8.595,30
+Saldo Devedor Total: R$ 8.597,80
 Qtd de Atendimentos com Saldo Devedor: 55
 
 #### 6. Qual convênio gerou mais receita?

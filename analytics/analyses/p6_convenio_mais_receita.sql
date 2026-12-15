@@ -1,7 +1,7 @@
 -- 6. Qual convênio gerou mais receita?
 SELECT
 	conv.nome_convenio,
-	SUM(agd.valor_cobrado) AS "Valor Total por Convênio"
+	SUM(agd.valor_pago) AS "Valor Total por Convênio"
 FROM
 	{{ ref('fct_agendamentos') }} AS agd
 INNER JOIN {{ ref("stg_convenios") }} AS conv
